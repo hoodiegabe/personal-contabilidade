@@ -1,0 +1,63 @@
+import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+import { PageHeader, Section } from "@/components/ui/Section";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Differentials } from "@/components/sections/Differentials";
+
+export const metadata = pageMetadata(
+  "Sobre o escritório",
+  "Escritório de contabilidade em Estrela/RS desde 1980, com atendimento próximo, processos digitais e atuação no Vale do Taquari.",
+  "/sobre",
+);
+
+const areas = [
+  ["Contábil", "Registra e explica o resultado da empresa, com demonstrações e relatórios para decisão."],
+  ["Fiscal", "Apura impostos, entrega declarações e acompanha certidões e mudanças na legislação."],
+  ["Pessoal", "Cuida da folha, de admissões, rescisões, encargos e eSocial."],
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHeader
+        title="Desde 1980 ao lado de quem empreende na região"
+        intro="Combinamos a experiência de décadas com processos digitais para atender empresas da abertura ao crescimento."
+      />
+      <Section id="proposito" title="Atender bem para atender sempre">
+        <div className="grid gap-8 text-lg text-muted md:grid-cols-2 md:gap-14">
+          <p>
+            Esse é o nosso propósito. Na prática, significa conhecer a realidade de cada cliente, avisar antes do
+            vencimento e explicar os números em linguagem clara.
+          </p>
+          <p>
+            Estamos no Centro de Estrela e atendemos empresas de todo o Vale do Taquari. Clientes de outras cidades
+            contam com o mesmo atendimento, por meios digitais.
+          </p>
+        </div>
+      </Section>
+      <Section id="diferenciais" tone="surface" title="Como trabalhamos">
+        <Differentials />
+      </Section>
+      <Section id="areas" title="Atendimento por área">
+        <dl className="grid gap-8 md:grid-cols-3">
+          {areas.map(([title, text]) => (
+            <div key={title} className="border-t-2 border-accent pt-5">
+              <dt className="font-display text-xl font-bold text-brand">{title}</dt>
+              <dd className="mt-2 text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-14 border-t border-line pt-8">
+          <h3 className="text-xl font-bold text-brand">{site.accountant.name}</h3>
+          <p className="mt-1 text-muted">Sócio e responsável técnico, {site.accountant.crc}</p>
+        </div>
+      </Section>
+      <ClosingCta
+        title="Quer conhecer o escritório?"
+        text="Marque uma conversa em Estrela ou por vídeo."
+        label="Falar com especialista"
+        message="Olá! Vim pelo site e gostaria de conhecer o escritório."
+      />
+    </>
+  );
+}
