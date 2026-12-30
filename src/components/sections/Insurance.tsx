@@ -1,7 +1,5 @@
-import { Button } from "@/components/ui/Button";
 import { InView } from "@/components/ui/InView";
 import { Section } from "@/components/ui/Section";
-import { whatsappUrl } from "@/lib/whatsapp";
 
 const points = [
   {
@@ -51,13 +49,6 @@ export function Insurance() {
               </div>
             ))}
           </dl>
-          <Button
-            href={whatsappUrl("Olá! Vim pelo site e quero saber mais sobre o seguro profissional do escritório.")}
-            variant="light"
-            className="mt-10"
-          >
-            Saber mais sobre o seguro
-          </Button>
         </div>
       </div>
     </Section>
