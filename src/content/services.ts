@@ -9,7 +9,8 @@ export type Service = {
   heading: string;
   description: string;
   detail: string;
-  scope: { title: string; text: string }[];
+  /** `separate`: serviço contratado à parte, fora da mensalidade. */
+  scope: { title: string; text: string; separate?: boolean }[];
   message: string;
 };
 
@@ -41,7 +42,8 @@ export const services: Service[] = [
         text: "Controle de validade das certidões, com aviso e orientação quando há pendência.",
       },
       {
-        title: "Consignado",
+        title: "Controle de consignados",
+        separate: true,
         text: "Conferência dos contratos informados à empresa, desconto em folha e controle das parcelas.",
       },
     ],
