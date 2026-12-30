@@ -30,7 +30,7 @@ export function Insurance() {
           </h2>
           <p className="mt-3 text-lg text-on-brand">
             Contamos com Seguro de Responsabilidade Civil Profissional e garantimos o nosso serviço. Mais tranquilidade
-            para você, conforme as condições da apólice.
+            para você.
           </p>
         </div>
       </Container>
