@@ -130,7 +130,7 @@ export const services: Service[] = [
     items: [
       "Abertura de empresa e escolha do regime",
       "Regularização cadastral e fiscal",
-      "Transferência da contabilidade atual",
+      "Troca de contador facilitada, com contato direto com o outro escritório",
     ],
     detail:
       "Cuidamos dos registros e licenças, do levantamento de pendências e da transferência de documentos entre escritórios, com uma lista clara do que depende de você e do que depende de nós.",
@@ -145,7 +145,7 @@ export const services: Service[] = [
       },
       {
         title: "Troca de contador",
-        text: "Solicitação dos documentos ao escritório anterior e conferência da situação da empresa.",
+        text: "Facilitamos a sua migração: solicitamos os documentos, conversamos com o outro escritório e conferimos a situação da empresa.",
       },
     ],
     message: "Olá! Vim pelo site e quero abrir, regularizar ou migrar a minha empresa.",

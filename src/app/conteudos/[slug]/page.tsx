@@ -47,7 +47,7 @@ export default async function ArticlePage({ params }: Props) {
         <h1 className="mt-2 text-3xl leading-tight font-bold text-brand sm:text-[2.75rem]">{article.title}</h1>
         <p className="mt-5 text-xl text-muted">{article.summary}</p>
         <p className="mt-5 border-b border-line pb-8 text-sm text-muted">
-          Por {site.accountant.name}, {site.accountant.crc}, em{" "}
+          Por {site.accountants[0].name}, {site.accountants[0].crc}, em{" "}
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
         <div className="text-lg leading-relaxed">

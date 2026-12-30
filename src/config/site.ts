@@ -9,7 +9,8 @@ type Site = {
   description: string;
   cnpj: string;
   foundedIn: number;
-  accountant: { name: string; crc: string };
+  /** Responsáveis técnicos. O primeiro assina os artigos. */
+  accountants: { name: string; crc: string }[];
   /** Registro do escritório (pessoa jurídica) no CRC/RS. */
   firmCrc: string | null;
   address: {
@@ -40,7 +41,10 @@ export const site: Site = {
     "Contabilidade consultiva em Estrela/RS: rotina contábil, fiscal e de folha, Reforma Tributária, societário, precificação e abertura de empresas.",
   cnpj: "02.616.333/0001-75",
   foundedIn: 1980,
-  accountant: { name: "Gabriel Cardias", crc: "CRC/RS 105.496" },
+  accountants: [
+    { name: "Gabriel Cardias", crc: "CRC/RS 105.496" },
+    { name: "Marli Etgeton", crc: "CRC/RS 60.185" },
+  ],
   firmCrc: null,
   address: {
     // PENDENTE: confirmar a grafia oficial ("Abott" ou "Abbott").
@@ -57,8 +61,9 @@ export const site: Site = {
   email: null,
   // PENDENTE: por exemplo, "Segunda a sexta, das 8h às 18h".
   openingHours: null,
-  // PENDENTE: link oficial do Onvio. Ativa o botão "Área do Cliente".
-  clientPortalUrl: null,
+  // Entrada fixa do Onvio. Não use o endereço da tela de login (auth.thomsonreuters.com):
+  // ele contém um código temporário que expira.
+  clientPortalUrl: "https://www.onvio.com.br",
   // PENDENTE: perfis oficiais.
   social: { instagram: null, linkedin: null, facebook: null },
   stats: [

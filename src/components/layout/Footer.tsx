@@ -86,7 +86,7 @@ export function Footer() {
             {site.firmCrc && `. ${site.firmCrc}`}
           </p>
           <p>
-            Responsável técnico: {site.accountant.name}, {site.accountant.crc}
+            Responsáveis técnicos: {site.accountants.map(({ name, crc }) => `${name}, ${crc}`).join("; ")}
           </p>
           <Link href="/politica-de-privacidade" className="underline underline-offset-4 hover:text-accent-strong">
             Política de Privacidade

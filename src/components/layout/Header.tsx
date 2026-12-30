@@ -17,7 +17,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex gap-6">
+          <ul className="flex gap-4 xl:gap-6">
             {navItems.map((item) => (
               <li key={item.href}>
                 <NavLink {...item} />
@@ -26,13 +26,13 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
           {site.clientPortalUrl && (
             <a
               href={site.clientPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-11 items-center text-sm font-semibold text-accent-strong hover:underline lg:inline-flex"
+              className="hidden min-h-11 items-center rounded-md border border-brand px-4 text-sm font-semibold whitespace-nowrap text-brand hover:bg-surface sm:inline-flex"
             >
               Área do Cliente
               <span className="sr-only"> (abre em nova aba)</span>

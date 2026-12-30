@@ -55,7 +55,7 @@ export function articleSchema(article: Article) {
     datePublished: article.date,
     inLanguage: "pt-BR",
     mainEntityOfPage: `${site.url}/conteudos/${article.slug}`,
-    author: { "@type": "Person", name: site.accountant.name },
+    author: { "@type": "Person", name: site.accountants[0].name },
     publisher: { "@id": `${site.url}/#escritorio` },
   };
 }

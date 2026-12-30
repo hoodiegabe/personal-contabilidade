@@ -68,12 +68,12 @@ export function MobileMenu({ items, portalUrl }: Props) {
             </li>
           ))}
           {portalUrl && (
-            <li>
+            <li className="py-3">
               <a
                 href={portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-13 items-center text-lg font-medium text-accent-strong"
+                className="flex min-h-12 items-center justify-center rounded-md border border-brand text-lg font-semibold text-brand"
               >
                 Área do Cliente
                 <span className="sr-only"> (abre em nova aba)</span>

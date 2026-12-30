@@ -48,8 +48,15 @@ export default function AboutPage() {
           ))}
         </dl>
         <div className="mt-14 border-t border-line pt-8">
-          <h3 className="text-xl font-bold text-brand">{site.accountant.name}</h3>
-          <p className="mt-1 text-muted">Sócio e responsável técnico, {site.accountant.crc}</p>
+          <h3 className="text-xl font-bold text-brand">Responsáveis técnicos</h3>
+          <ul className="mt-4 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+            {site.accountants.map((person) => (
+              <li key={person.crc}>
+                <p className="text-lg font-semibold text-brand">{person.name}</p>
+                <p className="text-muted">{person.crc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
       <ClosingCta

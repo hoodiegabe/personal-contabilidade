@@ -50,7 +50,7 @@ O plano gratuito da Vercel é para uso não comercial. Confira as condições an
 
 ## Antes de publicar
 
-- [ ] URL do Onvio
+- [ ] Testar o botão "Área do Cliente" com um acesso de cliente
 - [ ] Grafia da rua ("Abott" ou "Abbott")
 - [ ] E-mail, redes sociais e horário de atendimento
 - [ ] Revisão dos artigos e da Política de Privacidade
