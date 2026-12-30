@@ -16,8 +16,8 @@ export function Header() {
           <span className="sr-only">, página inicial</span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex gap-4 xl:gap-6">
+        <nav aria-label="Principal" className="hidden xl:block">
+          <ul className="flex gap-5">
             {navItems.map((item) => (
               <li key={item.href}>
                 <NavLink {...item} />

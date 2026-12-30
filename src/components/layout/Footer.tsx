@@ -28,7 +28,7 @@ export function Footer() {
         <nav aria-label="Rodapé">
           <h2 className="font-bold text-brand">Navegação</h2>
           <ul className="mt-3">
-            {[...navItems, { href: "/calendario", label: "Calendário de obrigações" }].map((item) => (
+            {navItems.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={link}>
                   {item.label}

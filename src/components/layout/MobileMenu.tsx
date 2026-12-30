@@ -31,7 +31,7 @@ export function MobileMenu({ items, portalUrl }: Props) {
   return (
     <div
       ref={root}
-      className="lg:hidden"
+      className="xl:hidden"
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
