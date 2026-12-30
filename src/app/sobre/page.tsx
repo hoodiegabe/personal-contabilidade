@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Differentials } from "@/components/sections/Differentials";
+import { Insurance } from "@/components/sections/Insurance";
 
 export const metadata = pageMetadata(
   "Sobre o escritório",
@@ -38,6 +39,7 @@ export default function AboutPage() {
       <Section id="diferenciais" tone="surface" title="Como trabalhamos">
         <Differentials />
       </Section>
+      <Insurance />
       <Section id="areas" title="Atendimento por área">
         <dl className="grid gap-8 md:grid-cols-3">
           {areas.map(([title, text]) => (

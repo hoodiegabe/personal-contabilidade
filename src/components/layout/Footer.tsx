@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { mapsUrl, site } from "@/config/site";
+import { mapsUrl, openingHours, site } from "@/config/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Section";
 import { Logo } from "@/components/ui/Logo";
@@ -77,6 +77,16 @@ export function Footer() {
               )}
             </ul>
           </address>
+          <h3 className="mt-5 font-bold text-brand">Horário de atendimento</h3>
+          <ul className="mt-2 space-y-2">
+            {openingHours.map(({ label, periods }) => (
+              <li key={label}>
+                {label}
+                <br />
+                {periods.join(" e ")}
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
       <div className="border-t border-line">

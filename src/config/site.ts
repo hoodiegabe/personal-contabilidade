@@ -24,7 +24,7 @@ type Site = {
   whatsapp: { display: string; number: string };
   landline: { display: string; number: string };
   email: string | null;
-  openingHours: string | null;
+  openingHours: { label: string; days: string[]; periods: [string, string][] }[];
   clientPortalUrl: string | null;
   social: {
     instagram: string | null;
@@ -59,8 +59,18 @@ export const site: Site = {
   landline: { display: "(51) 3712-2021", number: "+555137122021" },
   // PENDENTE: e-mail institucional.
   email: null,
-  // PENDENTE: por exemplo, "Segunda a sexta, das 8h às 18h".
-  openingHours: null,
+  openingHours: [
+    {
+      label: "Segunda a quinta",
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      periods: [["07:45", "11:45"], ["13:00", "17:30"]],
+    },
+    {
+      label: "Sexta",
+      days: ["Friday"],
+      periods: [["07:45", "11:45"], ["13:00", "17:00"]],
+    },
+  ],
   // Entrada fixa do Onvio. Não use o endereço da tela de login (auth.thomsonreuters.com):
   // ele contém um código temporário que expira.
   clientPortalUrl: "https://www.onvio.com.br",
@@ -70,8 +80,20 @@ export const site: Site = {
     { value: "Desde 1980", label: "acompanhando empresas da região" },
     { value: "+140", label: "clientes atendidos pelo escritório" },
     { value: "+560", label: "vidas processadas por mês em folha" },
+    { value: "+R$ 150 mi", label: "de faturamento anual apurado para os clientes" },
   ],
 };
+
+/** "07:45" vira "7h45" e "13:00" vira "13h". */
+const formatHour = (time: string) => {
+  const [hour, minute] = time.split(":");
+  return `${Number(hour)}h${minute === "00" ? "" : minute}`;
+};
+
+export const openingHours = site.openingHours.map(({ label, periods }) => ({
+  label,
+  periods: periods.map(([start, end]) => `${formatHour(start)} às ${formatHour(end)}`),
+}));
 
 export const fullAddress = `${site.address.street}, ${site.address.complement.toLowerCase()}, ${site.address.district}, ${site.address.city} - ${site.address.state}, CEP ${site.address.zip}`;
 

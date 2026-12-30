@@ -8,6 +8,8 @@ import { ArticleCards } from "@/components/sections/ArticleCards";
 import { ContactDetails } from "@/components/sections/ContactDetails";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Differentials } from "@/components/sections/Differentials";
+import { Insurance } from "@/components/sections/Insurance";
+import { Partners } from "@/components/sections/Partners";
 import { Services } from "@/components/sections/Services";
 import { Steps } from "@/components/sections/Steps";
 import { UpcomingDates } from "@/components/sections/UpcomingDates";
@@ -30,6 +32,16 @@ export default function Home() {
               <Button href={whatsappUrl()}>Agendar diagnóstico</Button>
               <Button href="/servicos" variant="secondary">Conhecer os serviços</Button>
             </div>
+            <a
+              href="#seguro"
+              className="mt-6 inline-flex min-h-11 items-center gap-2.5 font-semibold text-brand hover:text-accent-strong hover:underline"
+            >
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true" className="size-6 shrink-0 text-accent">
+                <path d="M24 4 7 10v12c0 11 7 18.5 17 22 10-3.5 17-11 17-22V10L24 4Z" />
+                <path d="m16 24 6 6 11-12" />
+              </svg>
+              Seguro profissional que protege a sua empresa
+            </a>
           </div>
           <TimelineCompact />
         </Container>
@@ -37,9 +49,9 @@ export default function Home() {
 
       <div className="border-y border-line bg-white">
         <Container>
-          <dl className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <dl className="grid gap-x-8 py-3 sm:grid-cols-2 sm:py-5 lg:grid-cols-4">
             {site.stats.map((stat) => (
-              <div key={stat.value} className="flex flex-col-reverse justify-end py-6 sm:px-6 sm:py-8 sm:first:pl-0">
+              <div key={stat.value} className="flex flex-col-reverse justify-end py-4">
                 <dt className="text-muted">{stat.label}</dt>
                 <dd className="font-display text-3xl font-bold text-brand">{stat.value}</dd>
               </div>
@@ -77,6 +89,8 @@ export default function Home() {
       </Section>
 
       <Steps />
+      <Insurance />
+      <Partners />
       <UpcomingDates />
 
       {hasArticles && (

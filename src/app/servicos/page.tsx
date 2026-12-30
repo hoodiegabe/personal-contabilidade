@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Container, PageHeader } from "@/components/ui/Section";
+import { Partners } from "@/components/sections/Partners";
 import { Steps } from "@/components/sections/Steps";
 
 export const metadata = pageMetadata(
@@ -59,6 +60,7 @@ export default function ServicesPage() {
         ))}
       </Container>
       <Steps />
+      <Partners />
     </>
   );
 }

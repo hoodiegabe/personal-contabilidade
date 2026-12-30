@@ -1,4 +1,4 @@
-import { mapsUrl, site } from "@/config/site";
+import { mapsUrl, openingHours, site } from "@/config/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { SocialLinks } from "@/components/layout/SocialLinks";
@@ -40,12 +40,16 @@ export function ContactDetails() {
             {address.district}, {address.city} - {address.state}, {address.zip}
           </dd>
         </div>
-        {site.openingHours && (
-          <div>
-            <dt className="text-muted">Atendimento</dt>
-            <dd className="text-lg text-ink">{site.openingHours}</dd>
-          </div>
-        )}
+        <div>
+          <dt className="text-muted">Horário de atendimento</dt>
+          {openingHours.map(({ label, periods }) => (
+            <dd key={label} className="mt-1 text-lg text-ink">
+              <span className="font-semibold">{label}</span>
+              <br />
+              {periods.join(" e ")}
+            </dd>
+          ))}
+        </div>
       </dl>
       <Button href={mapsUrl} variant="secondary" className="mt-6">Abrir no Google Maps</Button>
       <div className="mt-4">

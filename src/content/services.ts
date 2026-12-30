@@ -130,7 +130,7 @@ export const services: Service[] = [
     items: [
       "Abertura de empresa e escolha do regime",
       "Regularização cadastral e fiscal",
-      "Troca de contador facilitada, com contato direto com o outro escritório",
+      "Troca de contador facilitada, com contato entre os escritórios",
     ],
     detail:
       "Cuidamos dos registros e licenças, do levantamento de pendências e da transferência de documentos entre escritórios, com uma lista clara do que depende de você e do que depende de nós.",
@@ -145,9 +145,59 @@ export const services: Service[] = [
       },
       {
         title: "Troca de contador",
-        text: "Facilitamos a sua migração: solicitamos os documentos, conversamos com o outro escritório e conferimos a situação da empresa.",
+        text: "Facilitamos a sua migração: solicitamos os documentos, conversamos com o seu contador atual e damos continuidade às rotinas.",
       },
     ],
     message: "Olá! Vim pelo site e quero abrir, regularizar ou migrar a minha empresa.",
+  },
+  {
+    slug: "cnd-consignados",
+    title: "Gestão de CND e Consignados",
+    summary: "Certidões acompanhadas e descontos de empréstimos conferidos na folha.",
+    items: [
+      "Acompanhamento das certidões negativas",
+      "Aviso e tratamento de pendências",
+      "Consignados dos empregados na folha",
+    ],
+    detail:
+      "Certidão vencida pode travar crédito, licitação ou contrato, e um consignado sem desconto gera problema para a empresa e para o empregado. Acompanhamos os dois controles na rotina.",
+    scope: [
+      {
+        title: "Certidões (CND)",
+        text: "Consulta e controle de validade das certidões federais, estaduais, municipais, trabalhistas e do FGTS.",
+      },
+      {
+        title: "Pendências",
+        text: "Identificação do que impede a emissão e orientação para regularizar.",
+      },
+      {
+        title: "Consignados",
+        text: "Conferência dos contratos informados à empresa, desconto em folha e guia para o repasse.",
+      },
+    ],
+    message: "Olá! Vim pelo site e quero falar sobre gestão de CND e consignados.",
+  },
+  {
+    slug: "marcas-patentes",
+    title: "Registro de Marcas e Patentes",
+    summary: "Apoio para proteger o nome e as criações da sua empresa no INPI.",
+    items: ["Pesquisa prévia da marca", "Pedido de registro no INPI", "Acompanhamento do processo"],
+    detail:
+      "Abrir a empresa com um nome não garante a exclusividade da marca. Essa proteção depende de registro no INPI, que analisa cada pedido.",
+    scope: [
+      {
+        title: "Marcas",
+        text: "Pesquisa de marcas parecidas, escolha das classes e pedido de registro.",
+      },
+      {
+        title: "Patentes",
+        text: "Orientação inicial e encaminhamento do pedido para invenções e modelos de utilidade.",
+      },
+      {
+        title: "Acompanhamento",
+        text: "Controle das publicações e dos prazos até a decisão do INPI.",
+      },
+    ],
+    message: "Olá! Vim pelo site e quero falar sobre registro de marca ou patente.",
   },
 ];

@@ -25,6 +25,9 @@ export function organizationSchema() {
       postalCode: site.address.zip,
       addressCountry: "BR",
     },
+    openingHoursSpecification: site.openingHours.flatMap(({ days, periods }) =>
+      periods.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: days, opens, closes })),
+    ),
     areaServed: [
       { "@type": "City", name: "Estrela" },
       { "@type": "Place", name: "Vale do Taquari, RS" },

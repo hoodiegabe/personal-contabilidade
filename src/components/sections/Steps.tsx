@@ -3,27 +3,60 @@ import { Section } from "@/components/ui/Section";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const steps = [
-  { title: "Conversa inicial", text: "Entendemos a operação, o regime atual e as pendências da empresa." },
-  { title: "Proposta sob medida", text: "Você recebe o escopo e os valores conforme o tamanho da empresa." },
-  { title: "Transferência", text: "Solicitamos os documentos, conversamos com o outro escritório e assumimos as rotinas." },
+  {
+    title: "Conversa e proposta",
+    text: "Entendemos o que a empresa precisa e enviamos o escopo e os valores.",
+    icon: "M4 5h16v11H10l-4 4v-4H4V5Zm4 4h8M8 12h5",
+  },
+  {
+    title: "Contato entre os escritórios",
+    text: "Solicitamos os documentos e combinamos a passagem diretamente com o seu contador atual.",
+    icon: "M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4",
+  },
+  {
+    title: "Início do atendimento",
+    text: "Organizamos as rotinas e apresentamos a equipe que vai atender você.",
+    icon: "M5 4h14v17H5V4Zm4-2h6v4H9V2Zm0 11 2.5 2.5L15.5 11",
+  },
 ];
 
 export function Steps() {
   return (
-    <Section id="trocar-de-contador" tone="surface" title="Trocar de contador é simples" intro="Facilitamos a sua migração para a nossa contabilidade: solicitamos os documentos e conversamos com o outro escritório por você.">
-      <ol className="grid gap-8 md:grid-cols-3">
+    <Section
+      id="trocar-de-contador"
+      tone="surface"
+      title="Facilitamos a sua troca de contador"
+      intro="Cuidamos da migração para a nossa contabilidade, em um processo cordial e com respeito ao trabalho do colega que atende você hoje."
+    >
+      <div className="relative">
+        <div aria-hidden="true" className="absolute top-9 right-1/3 left-0 hidden border-t border-line md:block" />
+        <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
         {steps.map((step, index) => (
-          <li key={step.title} className="border-t-2 border-accent pt-5">
-            <p aria-hidden="true" className="font-display text-3xl font-bold text-accent">
-              {index + 1}
-            </p>
-            <h3 className="mt-2 text-xl font-bold text-brand">{step.title}</h3>
+          <li key={step.title} className="relative">
+            <div aria-hidden="true" className="relative grid size-18 place-items-center rounded-full bg-brand text-white">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-8"
+              >
+                <path d={step.icon} />
+              </svg>
+              <span className="absolute -top-1 -right-2 grid size-8 place-items-center rounded-full border border-line bg-white font-display font-bold text-accent-strong">
+                {index + 1}
+              </span>
+            </div>
+            <h3 className="mt-5 text-xl font-bold text-brand">{step.title}</h3>
             <p className="mt-2 text-muted">{step.text}</p>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
       <div className="mt-10">
-        <Button href={whatsappUrl("Olá! Vim pelo site e quero trocar de contador.")}>Quero trocar de contador</Button>
+        <Button href={whatsappUrl("Olá! Vim pelo site e quero trocar de contador.")}>Quero ser cliente</Button>
       </div>
     </Section>
   );

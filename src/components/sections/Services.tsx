@@ -13,8 +13,8 @@ export function Services() {
       title="O que fazemos pela sua empresa"
       intro="Da obrigação mensal à decisão estratégica, com a mesma equipe acompanhando os números."
     >
-      <div className="grid gap-5 md:grid-cols-2">
-        <article className="relative rounded-md border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-8 md:col-span-2 md:grid md:grid-cols-2 md:gap-10">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <article className="relative rounded-md border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-8 md:col-span-full md:grid md:grid-cols-2 md:gap-10">
           <div>
             <h3 className="text-2xl font-bold text-brand sm:text-3xl">
               <Link href={hrefFor(main.slug)} className="after:absolute after:inset-0">
