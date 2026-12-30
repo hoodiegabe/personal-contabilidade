@@ -61,7 +61,7 @@ export const services: Service[] = [
     scope: [
       { title: "Abertura", text: "Tipo societário, atividades, regime tributário, registros e inscrições." },
       { title: "Regularização de CNPJ", text: "Pendências cadastrais e fiscais e emissão de certidões." },
-      { title: "CNO e CND de obra", text: "Abertura, regularização e certidões de obras." },
+      { title: "CNO e CND de obra", separate: true, text: "Abertura, regularização e certidões de obras." },
     ],
     message: "Olá! Vim pelo site e quero abrir ou regularizar a minha empresa.",
   },
