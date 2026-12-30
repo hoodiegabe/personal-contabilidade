@@ -11,7 +11,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
-const title = `${site.name} | Contabilidade consultiva em ${site.address.city}/${site.address.state}`;
+const title = `Contabilidade em ${site.address.city}/${site.address.state} | ${site.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

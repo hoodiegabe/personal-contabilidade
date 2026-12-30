@@ -1,8 +1,13 @@
 export type Service = {
+  /** Endereço da página: /servicos/[slug]. */
   slug: string;
+  /** Nome curto, usado no menu, nos cards e no formulário. */
   title: string;
+  /** Uma linha para os cards. */
   summary: string;
-  items: string[];
+  /** Título da página e descrição para o Google, com os termos de busca do serviço. */
+  heading: string;
+  description: string;
   detail: string;
   scope: { title: string; text: string }[];
   message: string;
@@ -11,14 +16,11 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "contabilidade-fiscal-folha",
-    title: "Contabilidade, Fiscal e Departamento Pessoal",
-    summary: "A rotina da empresa em dia, com relatórios que ajudam a decidir.",
-    items: [
-      "Escrituração, balanço e demonstrações",
-      "Apuração de impostos e obrigações acessórias",
-      "Folha, admissões, rescisões e eSocial",
-      "Avisos de vencimento e acompanhamento de certidões",
-    ],
+    title: "Contabilidade, Fiscal e Folha",
+    summary: "A rotina em dia, com avisos de vencimento e relatórios para decidir.",
+    heading: "Contabilidade, fiscal e folha de pagamento em Estrela/RS",
+    description:
+      "Escrituração, apuração de impostos, folha de pagamento, departamento pessoal, certidões negativas (CND) e consignado para empresas de Estrela/RS e região.",
     detail:
       "As três áreas trabalham com as mesmas informações. Assim, o que acontece na folha ou no fiscal aparece corretamente na contabilidade, e os relatórios mostram a situação real da empresa.",
     scope: [
@@ -28,54 +30,77 @@ export const services: Service[] = [
       },
       {
         title: "Fiscal",
-        text: "Apuração de impostos, declarações, escolha do regime tributário e controle de certidões negativas.",
+        text: "Apuração de impostos, declarações, avisos de vencimento e escolha do regime tributário.",
       },
       {
         title: "Departamento Pessoal",
-        text: "Folha de pagamento, pró-labore, férias, admissões, rescisões, encargos, eSocial e consignado.",
+        text: "Folha de pagamento, pró-labore, férias, admissões, rescisões, encargos e eSocial.",
+      },
+      {
+        title: "Certidões negativas (CND)",
+        text: "Controle de validade das certidões, com aviso e orientação quando há pendência.",
+      },
+      {
+        title: "Consignado",
+        text: "Conferência dos contratos informados à empresa, desconto em folha e controle das parcelas.",
       },
     ],
     message: "Olá! Vim pelo site e quero falar sobre contabilidade, fiscal e folha.",
   },
   {
-    slug: "reforma-tributaria",
-    title: "Reforma Tributária",
-    summary:
-      "Simulações com os dados da sua empresa, para ajustar preço e regime com antecedência.",
-    items: [
-      "Transição para CBS, IBS e Imposto Seletivo",
-      "Simples Nacional ou Simples Híbrido",
-      "Revisão de preços e contratos",
-      "Créditos sobre o estoque",
-    ],
+    slug: "abertura-de-empresa",
+    title: "Abertura e Regularização",
+    summary: "Registros, regime tributário e pendências resolvidas com organização.",
+    heading: "Abrir ou regularizar empresa em Estrela/RS",
+    description:
+      "Abertura de empresa em Estrela/RS, escolha do regime tributário, regularização de CNPJ, CNO e CND de obra.",
     detail:
-      "Partimos do que a empresa compra, vende e para quem vende. Com esses dados, comparamos cenários e indicamos o que precisa mudar em cada etapa da transição.",
+      "Cuidamos dos registros e licenças e do levantamento de pendências, com uma lista clara do que depende de você e do que depende de nós.",
     scope: [
-      {
-        title: "Diagnóstico",
-        text: "Levantamento de compras, vendas, perfil dos clientes e regime atual.",
-      },
-      {
-        title: "Comparativo de regimes",
-        text: "Simples Nacional, Simples Híbrido, Lucro Presumido e Lucro Real, com os números da empresa.",
-      },
-      {
-        title: "Preços e estoque",
-        text: "Revisão da formação de preço e análise do direito a crédito sobre o estoque.",
-      },
+      { title: "Abertura", text: "Tipo societário, atividades, regime tributário, registros e inscrições." },
+      { title: "Regularização de CNPJ", text: "Pendências cadastrais e fiscais e emissão de certidões." },
+      { title: "CNO e CND de obra", text: "Abertura, regularização e certidões de obras." },
     ],
-    message: "Olá! Vim pelo site e quero conversar sobre a Reforma Tributária.",
+    message: "Olá! Vim pelo site e quero abrir ou regularizar a minha empresa.",
   },
   {
-    slug: "societario-holdings",
-    title: "Societário, Holdings e Distribuição de Lucros",
-    summary:
-      "Estrutura societária organizada para proteger o patrimônio e planejar a sucessão.",
-    items: [
-      "Acordos e alterações societárias",
-      "Holding patrimonial e planejamento sucessório",
-      "Pró-labore e distribuição de lucros",
+    slug: "trocar-de-contador",
+    title: "Trocar de Contador",
+    summary: "Solicitamos os documentos e conversamos com o seu contador atual.",
+    heading: "Trocar de contador: facilitamos a sua migração",
+    description:
+      "Como trocar de contador em três passos: solicitamos os documentos, conversamos com o seu contador atual e damos continuidade às rotinas.",
+    detail:
+      "Cuidamos da migração para a nossa contabilidade, em um processo cordial e com respeito ao trabalho do colega que atende você hoje.",
+    // Esta página mostra os três passos de StepList.
+    scope: [],
+    message: "Olá! Vim pelo site e quero trocar de contador.",
+  },
+  {
+    slug: "planejamento-tributario",
+    title: "Planejamento Tributário",
+    summary: "Comparação de regimes com os números da sua empresa.",
+    heading: "Planejamento tributário com os números da sua empresa",
+    description:
+      "Planejamento tributário em Estrela/RS: comparação entre Simples Nacional, Lucro Presumido e Lucro Real com os dados da sua empresa.",
+    detail:
+      "Comparamos os regimes para reduzir a carga dentro da lei, com dados reais de faturamento, compras, folha e margem.",
+    scope: [
+      { title: "Comparação de regimes", text: "Simples Nacional, Lucro Presumido e Lucro Real, lado a lado." },
+      {
+        title: "Reforma Tributária",
+        text: "Simples Nacional ou Simples Híbrido e o efeito da CBS e do IBS em preço e margem.",
+      },
     ],
+    message: "Olá! Vim pelo site e quero falar sobre planejamento tributário.",
+  },
+  {
+    slug: "societario-holding",
+    title: "Societário e Holding",
+    summary: "Sociedade, sucessão e distribuição de lucros bem organizadas.",
+    heading: "Societário, holding patrimonial e distribuição de lucros",
+    description:
+      "Alterações societárias, holding patrimonial, planejamento sucessório, pró-labore e distribuição de lucros para empresas de Estrela/RS e região.",
     detail:
       "Desde 2026, lucros acima de R$ 50 mil pagos no mês por uma empresa à mesma pessoa física residente no Brasil têm retenção de 10% na fonte, com exceções previstas na Lei 15.270/2025. Isso tornou o planejamento das retiradas parte da rotina dos sócios.",
     scope: [
@@ -97,13 +122,10 @@ export const services: Service[] = [
   {
     slug: "precificacao-valuation",
     title: "Precificação e Valuation",
-    summary: "Saiba quanto cobrar, quanto sobra e quanto vale a sua empresa.",
-    items: [
-      "Markup e margem de contribuição",
-      "Ponto de equilíbrio",
-      "Orçamento anual e análise trimestral",
-      "Valuation contábil",
-    ],
+    summary: "Quanto cobrar, quanto sobra e quanto vale a empresa.",
+    heading: "Preço de venda, orçamento e valuation da empresa",
+    description:
+      "Formação de preço de venda, markup, margem de contribuição, ponto de equilíbrio, orçamento anual e valuation de empresa.",
     detail:
       "Preço definido só pela concorrência pode esconder prejuízo. Calculamos custos, impostos e margem para mostrar o preço mínimo, o ponto de equilíbrio e o resultado de cada linha de produto ou serviço.",
     scope: [
@@ -115,89 +137,9 @@ export const services: Service[] = [
         title: "Orçamento e desempenho",
         text: "Orçamento anual e análise trimestral do resultado, comparando o previsto com o realizado.",
       },
-      {
-        title: "Valuation",
-        text: "Estimativa do valor da empresa para venda, entrada de sócio ou sucessão.",
-      },
+      { title: "Valuation", text: "Estimativa do valor da empresa para venda, entrada de sócio ou sucessão." },
+      { title: "Planejamento estratégico", text: "Direção clara para alcançar os objetivos da empresa." },
     ],
     message: "Olá! Vim pelo site e quero falar sobre precificação ou valuation.",
-  },
-  {
-    slug: "abertura-regularizacao",
-    title: "Abertura, Regularização e Migração",
-    summary:
-      "Para começar certo, resolver pendências ou trocar de contador com organização.",
-    items: [
-      "Abertura de empresa e escolha do regime",
-      "Regularização cadastral e fiscal",
-      "Troca de contador facilitada, com contato entre os escritórios",
-    ],
-    detail:
-      "Cuidamos dos registros e licenças, do levantamento de pendências e da transferência de documentos entre escritórios, com uma lista clara do que depende de você e do que depende de nós.",
-    scope: [
-      {
-        title: "Abertura",
-        text: "Tipo societário, atividades, regime tributário, registros e inscrições.",
-      },
-      {
-        title: "Regularização",
-        text: "Pendências cadastrais e fiscais, certidões, CNO e CND de obras.",
-      },
-      {
-        title: "Troca de contador",
-        text: "Facilitamos a sua migração: solicitamos os documentos, conversamos com o seu contador atual e damos continuidade às rotinas.",
-      },
-    ],
-    message: "Olá! Vim pelo site e quero abrir, regularizar ou migrar a minha empresa.",
-  },
-  {
-    slug: "cnd-consignados",
-    title: "Gestão de CND e Consignados",
-    summary: "Certidões acompanhadas e descontos de empréstimos conferidos na folha.",
-    items: [
-      "Acompanhamento das certidões negativas",
-      "Aviso e tratamento de pendências",
-      "Consignados dos empregados na folha",
-    ],
-    detail:
-      "Certidão vencida pode travar crédito, licitação ou contrato, e um consignado sem desconto gera problema para a empresa e para o empregado. Acompanhamos os dois controles na rotina.",
-    scope: [
-      {
-        title: "Certidões (CND)",
-        text: "Consulta e controle de validade das certidões federais, estaduais, municipais, trabalhistas e do FGTS.",
-      },
-      {
-        title: "Pendências",
-        text: "Identificação do que impede a emissão e orientação para regularizar.",
-      },
-      {
-        title: "Consignados",
-        text: "Conferência dos contratos informados à empresa, desconto em folha e guia para o repasse.",
-      },
-    ],
-    message: "Olá! Vim pelo site e quero falar sobre gestão de CND e consignados.",
-  },
-  {
-    slug: "marcas-patentes",
-    title: "Registro de Marcas e Patentes",
-    summary: "Apoio para proteger o nome e as criações da sua empresa no INPI.",
-    items: ["Pesquisa prévia da marca", "Pedido de registro no INPI", "Acompanhamento do processo"],
-    detail:
-      "Abrir a empresa com um nome não garante a exclusividade da marca. Essa proteção depende de registro no INPI, que analisa cada pedido.",
-    scope: [
-      {
-        title: "Marcas",
-        text: "Pesquisa de marcas parecidas, escolha das classes e pedido de registro.",
-      },
-      {
-        title: "Patentes",
-        text: "Orientação inicial e encaminhamento do pedido para invenções e modelos de utilidade.",
-      },
-      {
-        title: "Acompanhamento",
-        text: "Controle das publicações e dos prazos até a decisão do INPI.",
-      },
-    ],
-    message: "Olá! Vim pelo site e quero falar sobre registro de marca ou patente.",
   },
 ];

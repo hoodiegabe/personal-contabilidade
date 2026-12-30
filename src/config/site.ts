@@ -31,6 +31,7 @@ type Site = {
     linkedin: string | null;
     facebook: string | null;
   };
+  team: string;
   stats: { value: string; label: string }[];
 };
 
@@ -38,7 +39,7 @@ export const site: Site = {
   name: "Personal Contabilidade",
   url: "https://personalcontabilidade.com.br",
   description:
-    "Contabilidade consultiva em Estrela/RS: rotina contábil, fiscal e de folha, Reforma Tributária, societário, precificação e abertura de empresas.",
+    "Escritório de contabilidade em Estrela/RS, no Vale do Taquari, desde 1980: contábil, fiscal, folha, abertura de empresa, troca de contador e planejamento tributário.",
   cnpj: "02.616.333/0001-75",
   foundedIn: 1980,
   accountants: [
@@ -76,11 +77,12 @@ export const site: Site = {
   clientPortalUrl: "https://www.onvio.com.br",
   // PENDENTE: perfis oficiais.
   social: { instagram: null, linkedin: null, facebook: null },
+  team: "3 sócios e 6 colaboradores nas áreas contábil, fiscal e de departamento pessoal.",
   stats: [
-    { value: "Desde 1980", label: "acompanhando empresas da região" },
-    { value: "+140", label: "clientes atendidos pelo escritório" },
-    { value: "+560", label: "vidas processadas por mês em folha" },
-    { value: "+R$ 150 mi", label: "de faturamento anual apurado para os clientes" },
+    { value: "Desde 1980", label: "com empresas da região" },
+    { value: "+140", label: "clientes atendidos" },
+    { value: "+560", label: "vidas em folha por mês" },
+    { value: "+R$ 150 mi", label: "de faturamento anual apurado" },
   ],
 };
 

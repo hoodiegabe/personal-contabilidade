@@ -41,7 +41,7 @@ export function organizationSchema() {
         itemOffered: {
           "@type": "Service",
           name: service.title,
-          url: `${site.url}/servicos#${service.slug}`,
+          url: `${site.url}/servicos/${service.slug}`,
         },
       })),
     },

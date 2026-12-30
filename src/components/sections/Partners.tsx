@@ -3,32 +3,30 @@ import { Section } from "@/components/ui/Section";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const partners = [
-  { title: "Certificado digital", text: "Emissão e renovação do certificado da empresa e dos sócios." },
-  { title: "Recuperação tributária", text: "Análise de tributos pagos a mais e pedido dos valores, quando houver direito." },
-  { title: "Emissor de notas", text: "Sistema para emitir as notas fiscais da sua empresa." },
+  { title: "Certificado digital", text: "Emissão e renovação online, com desconto para clientes." },
+  { title: "Recuperação tributária", text: "Estudo de viabilidade sem custo inicial para a empresa." },
+  { title: "Marcas e patentes", text: "Registro e acompanhamento por escritório especializado." },
+  { title: "Emissor de notas", text: "Sistema para emitir as notas fiscais da empresa." },
+  { title: "Cálculo de aposentadoria", text: "Revisão e projeção do benefício." },
 ];
 
 export function Partners() {
   return (
-    <Section
-      id="parceiros"
-      title="Parceiros com desconto para clientes"
-      intro="Indicamos empresas parceiras que oferecem desconto aos clientes do escritório."
-    >
-      <dl className="grid gap-5 md:grid-cols-3">
+    <Section id="parceiros" tone="surface" compact title="Parceiros do escritório">
+      <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {partners.map((partner) => (
-          <div key={partner.title} className="rounded-md border border-line bg-surface p-6 sm:p-7">
-            <dt className="font-display text-xl font-bold text-brand">{partner.title}</dt>
-            <dd className="mt-2 text-muted">{partner.text}</dd>
+          <div key={partner.title} className="border-t border-line py-5">
+            <dt className="font-display text-lg font-bold text-brand">{partner.title}</dt>
+            <dd className="mt-1 text-muted">{partner.text}</dd>
           </div>
         ))}
       </dl>
       <Button
-        href={whatsappUrl("Olá! Vim pelo site e quero saber os descontos com parceiros.")}
+        href={whatsappUrl("Olá! Vim pelo site e quero saber mais sobre os parceiros do escritório.")}
         variant="secondary"
-        className="mt-8"
+        className="mt-5"
       >
-        Consultar descontos
+        Falar sobre parceiros
       </Button>
     </Section>
   );

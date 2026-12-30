@@ -33,12 +33,6 @@ export function pickMonth(months: CalendarMonth[], today: string) {
   );
 }
 
-export function upcomingEvents({ month, events }: CalendarMonth, today: string) {
-  return events.filter(
-    (event) => event.kind !== "feriado" && eventDate(month, event.day) >= today,
-  );
-}
-
 export type DayCell = { day: number; events: CalendarEvent[] } | null;
 
 export function monthWeeks({ month, events }: CalendarMonth): DayCell[][] {

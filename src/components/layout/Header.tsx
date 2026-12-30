@@ -4,6 +4,7 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { MobileMenu } from "./MobileMenu";
+import { NavGroup } from "./NavGroup";
 import { NavLink } from "./NavLink";
 import { navItems } from "./nav";
 
@@ -20,7 +21,7 @@ export function Header() {
           <ul className="flex gap-5">
             {navItems.map((item) => (
               <li key={item.href}>
-                <NavLink {...item} />
+                {item.children ? <NavGroup {...item} /> : <NavLink {...item} />}
               </li>
             ))}
           </ul>

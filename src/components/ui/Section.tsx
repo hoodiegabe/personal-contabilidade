@@ -9,6 +9,8 @@ type SectionProps = {
   title: string;
   intro?: string;
   tone?: "white" | "surface" | "brand";
+  /** Menos espaço e título menor, para a página inicial. */
+  compact?: boolean;
   children: ReactNode;
 };
 
@@ -18,15 +20,15 @@ const tones = {
   brand: "on-brand bg-brand text-white",
 };
 
-export function Section({ id, title, intro, tone = "white", children }: SectionProps) {
+export function Section({ id, title, intro, tone = "white", compact = false, children }: SectionProps) {
   const headingId = `${id ?? title.toLowerCase().replace(/[^a-z]+/g, "-")}-titulo`;
   return (
-    <section id={id} aria-labelledby={headingId} className={`py-16 sm:py-24 ${tones[tone]}`}>
+    <section id={id} aria-labelledby={headingId} className={`${compact ? "py-12 sm:py-14" : "py-16 sm:py-24"} ${tones[tone]}`}>
       <Container>
         <div className="max-w-2xl">
           <h2
             id={headingId}
-            className={`text-3xl leading-tight font-bold sm:text-4xl ${tone === "brand" ? "text-white" : "text-brand"}`}
+            className={`leading-tight font-bold ${compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"} ${tone === "brand" ? "text-white" : "text-brand"}`}
           >
             {title}
           </h2>
@@ -34,7 +36,7 @@ export function Section({ id, title, intro, tone = "white", children }: SectionP
             <p className={`mt-4 text-lg ${tone === "brand" ? "text-on-brand" : "text-muted"}`}>{intro}</p>
           )}
         </div>
-        <div className="mt-10 sm:mt-12">{children}</div>
+        <div className={compact ? "mt-7" : "mt-10 sm:mt-12"}>{children}</div>
       </Container>
     </section>
   );

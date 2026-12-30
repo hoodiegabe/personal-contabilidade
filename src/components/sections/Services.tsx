@@ -1,45 +1,33 @@
 import Link from "next/link";
 import { services } from "@/content/services";
-import { CheckList } from "@/components/ui/CheckList";
-import { Section } from "@/components/ui/Section";
 
-const hrefFor = (slug: string) => (slug === "reforma-tributaria" ? "/reforma-tributaria" : `/servicos#${slug}`);
-
-export function Services() {
-  const [main, ...others] = services;
+/** Cards curtos que levam à página de cada serviço. */
+export function ServiceCards({ heading: Heading }: { heading: "h2" | "h3" }) {
   return (
-    <Section
-      id="servicos"
-      title="O que fazemos pela sua empresa"
-      intro="Da obrigação mensal à decisão estratégica, com a mesma equipe acompanhando os números."
-    >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <article className="relative rounded-md border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-8 md:col-span-full md:grid md:grid-cols-2 md:gap-10">
-          <div>
-            <h3 className="text-2xl font-bold text-brand sm:text-3xl">
-              <Link href={hrefFor(main.slug)} className="after:absolute after:inset-0">
-                {main.title}
-              </Link>
-            </h3>
-            <p className="mt-3 text-lg text-muted">{main.summary}</p>
-          </div>
-          <CheckList items={main.items} className="mt-6 md:mt-1" />
-        </article>
-        {others.map((service) => (
-          <article
-            key={service.slug}
-            className="relative rounded-md border border-line bg-white p-6 transition-colors hover:border-accent sm:p-8"
-          >
-            <h3 className="text-xl font-bold text-brand">
-              <Link href={hrefFor(service.slug)} className="after:absolute after:inset-0">
-                {service.title}
-              </Link>
-            </h3>
-            <p className="mt-2 text-muted">{service.summary}</p>
-            <CheckList items={service.items} className="mt-5" />
-          </article>
-        ))}
-      </div>
-    </Section>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li
+          key={service.slug}
+          className="relative rounded-md border border-line bg-white p-5 transition-colors hover:border-accent"
+        >
+          <Heading className="flex justify-between gap-3 text-lg font-bold text-brand">
+            <Link href={`/servicos/${service.slug}`} className="after:absolute after:inset-0">
+              {service.title}
+            </Link>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+              className="mt-1.5 size-4 shrink-0 text-accent"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </Heading>
+          <p className="mt-1.5 text-muted">{service.summary}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

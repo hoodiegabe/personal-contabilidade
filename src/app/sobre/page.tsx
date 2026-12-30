@@ -7,7 +7,7 @@ import { Insurance } from "@/components/sections/Insurance";
 
 export const metadata = pageMetadata(
   "Sobre o escritório",
-  "Escritório de contabilidade em Estrela/RS desde 1980, com atendimento próximo, processos digitais e atuação no Vale do Taquari.",
+  "Contador em Estrela/RS desde 1980, com atendimento próximo, seguro profissional, processos digitais e atuação no Vale do Taquari.",
   "/sobre",
 );
 
@@ -50,7 +50,9 @@ export default function AboutPage() {
           ))}
         </dl>
         <div className="mt-14 border-t border-line pt-8">
-          <h3 className="text-xl font-bold text-brand">Responsáveis técnicos</h3>
+          <h3 className="text-xl font-bold text-brand">Equipe</h3>
+          <p className="mt-2 text-muted">{site.team}</p>
+          <h3 className="mt-8 text-xl font-bold text-brand">Responsáveis técnicos</h3>
           <ul className="mt-4 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
             {site.accountants.map((person) => (
               <li key={person.crc}>

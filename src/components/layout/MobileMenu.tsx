@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Chevron } from "@/components/ui/Chevron";
+import type { NavItem } from "./nav";
 
-type Props = { items: { href: string; label: string }[]; portalUrl: string | null };
+type Props = { items: NavItem[]; portalUrl: string | null };
 
 export function MobileMenu({ items, portalUrl }: Props) {
   const [open, setOpen] = useState(false);
@@ -58,13 +60,31 @@ export function MobileMenu({ items, portalUrl }: Props) {
         <ul className="px-5 py-3 sm:px-8">
           {items.map((item) => (
             <li key={item.href} className="border-b border-line last:border-0">
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-13 items-center text-lg font-medium text-brand"
-              >
-                {item.label}
-              </Link>
+              {item.children ? (
+                <details className="group">
+                  <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between text-lg font-medium text-brand [&::-webkit-details-marker]:hidden">
+                    {item.label}
+                    <Chevron className="mr-3.5 size-4" />
+                  </summary>
+                  <ul className="pb-3 pl-4">
+                    {[{ href: item.href, label: `Todos os ${item.label.toLowerCase()}` }, ...item.children].map((child) => (
+                      <li key={child.href}>
+                        <Link href={child.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center">
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-13 items-center text-lg font-medium text-brand"
+                >
+                  {item.label}
+                </Link>
+              )}
             </li>
           ))}
           {portalUrl && (
