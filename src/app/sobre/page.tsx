@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
+import { newClientMessage } from "@/lib/whatsapp";
 import { PageHeader, Section } from "@/components/ui/Section";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Differentials } from "@/components/sections/Differentials";
@@ -66,8 +67,8 @@ export default function AboutPage() {
       <ClosingCta
         title="Quer conhecer o escritório?"
         text="Marque uma conversa em Estrela ou por vídeo."
-        label="Falar com especialista"
-        message="Olá! Vim pelo site e gostaria de conhecer o escritório."
+        label="Quero ser cliente"
+        message={newClientMessage}
       />
     </>
   );

@@ -1,5 +1,5 @@
 import { mapsUrl, openingHours, site } from "@/config/site";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { newClientMessage, whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
 import { Container, Section } from "@/components/ui/Section";
@@ -22,7 +22,7 @@ export default function Home() {
               Tributária.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button href={whatsappUrl()}>Falar com especialista</Button>
+              <Button href={whatsappUrl(newClientMessage)}>Quero ser cliente</Button>
               <Button href="/servicos" variant="secondary">Conhecer os serviços</Button>
             </div>
           </div>

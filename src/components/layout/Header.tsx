@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { newClientMessage, whatsappUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { MobileMenu } from "./MobileMenu";
@@ -39,9 +39,9 @@ export function Header() {
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           )}
-          <Button href={whatsappUrl()} className="min-h-11! px-3.5! py-2! text-sm sm:px-4!">
+          <Button href={whatsappUrl(newClientMessage)} className="min-h-11! px-3.5! py-2! text-sm sm:px-4!">
             <span className="sm:hidden">WhatsApp</span>
-            <span className="hidden sm:inline">Falar com especialista</span>
+            <span className="hidden sm:inline">Quero ser cliente</span>
           </Button>
           <MobileMenu items={navItems} portalUrl={site.clientPortalUrl} />
         </div>

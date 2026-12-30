@@ -86,7 +86,7 @@ export default async function ArticlePage({ params }: Props) {
       <ClosingCta
         title="Como isso afeta a sua empresa?"
         text="Analisamos o seu caso com os números reais."
-        label="Falar com especialista"
+        label="Quero ser cliente"
         message={`Olá! Li o conteúdo "${article.title}" no site e quero conversar.`}
       />
     </>
