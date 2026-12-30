@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { hasArticles, visibleArticles } from "@/content/articles";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Button, TextLink } from "@/components/ui/Button";
+import { CountUp } from "@/components/ui/CountUp";
 import { Container, Section } from "@/components/ui/Section";
 import { TimelineCompact, TimelineFull } from "@/components/ui/Timeline";
 import { ArticleCards } from "@/components/sections/ArticleCards";
@@ -53,7 +54,9 @@ export default function Home() {
             {site.stats.map((stat) => (
               <div key={stat.value} className="flex flex-col-reverse justify-end py-4">
                 <dt className="text-muted">{stat.label}</dt>
-                <dd className="font-display text-3xl font-bold text-brand">{stat.value}</dd>
+                <dd className="font-display text-3xl font-bold text-brand">
+                  <CountUp value={stat.value} />
+                </dd>
               </div>
             ))}
           </dl>

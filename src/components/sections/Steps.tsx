@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { InView } from "@/components/ui/InView";
 import { Section } from "@/components/ui/Section";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -29,30 +30,37 @@ export function Steps() {
       intro="Cuidamos da migração para a nossa contabilidade, em um processo cordial e com respeito ao trabalho do colega que atende você hoje."
     >
       <div className="relative">
-        <div aria-hidden="true" className="absolute top-9 right-1/3 left-0 hidden border-t border-line md:block" />
+        <InView className="absolute top-9 right-1/3 left-0 hidden md:block">
+          <div className="motion-line origin-left border-t border-accent/40" />
+        </InView>
         <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
-        {steps.map((step, index) => (
-          <li key={step.title} className="relative">
-            <div aria-hidden="true" className="relative grid size-18 place-items-center rounded-full bg-brand text-white">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-8"
-              >
-                <path d={step.icon} />
-              </svg>
-              <span className="absolute -top-1 -right-2 grid size-8 place-items-center rounded-full border border-line bg-white font-display font-bold text-accent-strong">
-                {index + 1}
-              </span>
-            </div>
-            <h3 className="mt-5 text-xl font-bold text-brand">{step.title}</h3>
-            <p className="mt-2 text-muted">{step.text}</p>
-          </li>
-        ))}
+          {steps.map((step, index) => (
+            <li key={step.title}>
+              <InView order={index} className="relative">
+                <div
+                  aria-hidden="true"
+                  className="motion-pop relative grid size-18 place-items-center rounded-full bg-brand text-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-8"
+                  >
+                    <path d={step.icon} />
+                  </svg>
+                  <span className="absolute -top-1 -right-2 grid size-8 place-items-center rounded-full border border-line bg-white font-display font-bold text-accent-strong">
+                    {index + 1}
+                  </span>
+                </div>
+                <h3 className="motion-rise mt-5 text-xl font-bold text-brand">{step.title}</h3>
+                <p className="motion-rise mt-2 text-muted">{step.text}</p>
+              </InView>
+            </li>
+          ))}
         </ol>
       </div>
       <div className="mt-10">
