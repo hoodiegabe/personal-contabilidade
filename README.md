@@ -24,7 +24,7 @@ npm run lint && npm run build && npm start
 | Contatos, horário, Onvio, redes sociais, CNPJ, CRC, equipe e números | `src/config/site.ts` |
 | Calendário mensal | `src/content/calendar.ts` |
 | Serviços (cada um gera uma página, um card e um item do submenu) | `src/content/services.ts` |
-| Parceiros | `src/components/sections/Partners.tsx` |
+| Parceiros | `src/content/partners.ts` |
 | Cronograma da Reforma Tributária | `src/content/tax-reform.ts` |
 | Artigos | `src/content/articles/articles.ts` |
 | Cores e fontes | `src/app/globals.css` |

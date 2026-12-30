@@ -7,7 +7,10 @@ export const navItems: NavItem[] = [
   {
     href: "/servicos",
     label: "Serviços",
-    children: services.map(({ slug, title }) => ({ href: `/servicos/${slug}`, label: title })),
+    children: [
+      ...services.map(({ slug, title }) => ({ href: `/servicos/${slug}`, label: title })),
+      { href: "/servicos#parceiros", label: "Parceiros e descontos" },
+    ],
   },
   { href: "/reforma-tributaria", label: "Reforma Tributária" },
   { href: "/sobre", label: "Sobre" },

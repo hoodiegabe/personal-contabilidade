@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
 import { Container, Section } from "@/components/ui/Section";
 import { Insurance } from "@/components/sections/Insurance";
+import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { ServiceCards } from "@/components/sections/Services";
 import { Steps } from "@/components/sections/Steps";
 
@@ -59,6 +60,7 @@ export default function Home() {
 
       <Steps />
       <Insurance />
+      <PartnersStrip />
 
       <Section id="contato" compact title="Fale com o escritório">
         <dl className="grid gap-6 md:grid-cols-3">
